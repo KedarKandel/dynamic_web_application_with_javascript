@@ -13,8 +13,6 @@ function calculateDogAge() {
     
     // Convert input string to number
     const humanAge = parseFloat(humanAgeInput.value);
-    
-    // Use your existing function
     const result = humanToDogYears(humanAge);
     
     // Display results
