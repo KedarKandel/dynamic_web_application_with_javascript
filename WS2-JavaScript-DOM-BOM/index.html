@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Manipulation Exercise</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="section">
+      <h2>1. Document Write Example</h2>
+      <script>
+        document.write(
+          "<p>Hello, this is my first DOM manipulation exercise.</p>"
+        );
+      </script>
+    </div>
+
+    <div class="section">
+      <h2>2. Repeating Text Function</h2>
+      <button onclick="repeatingText()">Generate Repeating Text</button>
+      <div id="repeatingTextOutput"></div>
+
+      <script>
+        function repeatingText() {
+          const output = document.getElementById("repeatingTextOutput");
+          let text = "";
+
+          // Loop runs 30 times
+          for (let i = 0; i < 30; i++) {
+            text += `Line ${i + 1}: This is repeated text.<br>`;
+          }
+
+          output.innerHTML = text;
+        }
+
+        // Call function on page load
+        repeatingText();
+      </script>
+    </div>
+
+    <div class="section">
+      <h2>3. Conditional Location Redirect</h2>
+      <p>Browser User Agent: <code id="userAgent"></code></p>
+      <button onclick="checkBrowser()">Check browser and redirect</button> 
+
+      <script>
+        // Display current user agent
+        document.getElementById("userAgent").textContent = navigator.userAgent;
+
+        function checkBrowser() {
+          // Check browser type using navigator.userAgent
+          // location.href changes URL like clicking a link
+          if (navigator.userAgent.includes("Mozilla")) {
+            location.href = "https://www.mozilla.org";
+          } else {
+            alert("Not a Mozilla browser. No redirect needed.");
+          }
+        }
+      </script>
+    </div>
+
+    <div class="section">
+      <h2>4. Confirmation Dialog</h2>
+      <button onclick="showConfirmation()">Check Student Status</button>
+      <div id="confirmationResult"></div>
+
+      <script>
+        function showConfirmation() {
+          // confirm() shows yes/no box and returns boolean
+          const isStudent = confirm("Are you a student?");
+          const resultElement = document.getElementById("confirmationResult");
+
+          // Use innerHTML to display result on page
+          if (isStudent) {
+            resultElement.innerHTML =
+              "<span style='color: green;'>👍🏻 You are a student!</span>";
+          } else {
+            resultElement.innerHTML =
+              "<span style='color: red;'>👎 You are not a student.</span>";
+          }
+        }
+      </script>
+    </div>
+
+    <div class="section">
+      <h2>5. Random Image Display</h2>
+      <button onclick="showRandomImage()">Show Random Image</button>
+      <div>
+        <img id="randomImage" src="" alt="Random image will appear here" />
+      </div>
+
+      <script>
+        function showRandomImage() {
+          // Array of image URLs
+          const imageUrls = [
+            "https://www.worldatlas.com/upload/68/02/d1/shutterstock-175313510.jpg",
+            "https://risingnepaldaily.com/storage/media/63133/JBS_POKHARA_IMG-20241108-WA0010(1).jpg",
+            "https://57hours.com/wp-content/uploads/2021/12/stupa-manang.jpeg",
+            "https://explorersweb.com/wp-content/uploads/2024/04/IMG_4244.jpg",
+            "https://hsj.com.np/uploads/0000/386/2020/05/05/kanchanganga-trek-banner.jpeg",
+          ];
+
+          // Math.random() generates random number and rounds it down to whole number equal or less than the length of the array
+          const randomIndex = Math.floor(Math.random() * imageUrls.length);
+          // Set image src and alt attributes
+          const imgElement = document.getElementById("randomImage");
+          imgElement.src = imageUrls[randomIndex];
+          imgElement.alt = `Random Mountain ${randomIndex + 1}`;
+        }
+
+        // Show a random image on page load
+        showRandomImage();
+      </script>
+    </div>
+  </body>
+</html>
