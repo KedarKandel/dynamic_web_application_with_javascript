@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 4: Common JavaScript Events</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body onload="showLoadAlert()">
+    <h1>Exercise 4: Common JavaScript Events</h1>
+    <p>Demonstrating various common JavaScript events</p>
+
+    <div class="demo-area">
+      <h2>Common Events Demo</h2>
+
+      <!-- onchange options with select(examples) -->
+      <select onchange="showSelectionChange()">
+        <option value="">Select an option</option>
+        <option value="option1">Option 1</option>
+        <option value="option2">Option 2</option>
+        <option value="option3">Option 3</option>
+      </select>
+
+      <!-- onmouseover/onmouseout with image -->
+      <div class="image-container">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfqe1OLVXJnKKdzcjoruKDhGtcdN6SQ8bq-A&s"
+          alt="Placeholder"
+          onmouseover="changeImage(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQFGyidIo8nUg2aGSbcYZDb4kciTFHLihTWg&s')"
+          onmouseout="changeImage(this, 'https://i.assetzen.net/i/LQi5ubqGm0CL/w:auto/h:400/q:70.jpg')"
+        />
+      </div>
+
+      <!-- onkeydown example -->
+      <input
+        type="text"
+        onkeydown="showKeyPress(event)"
+        placeholder="Press any key here"
+      />
+      <div id="key-display">Type in the input field to see the value here</div>
+
+      <!-- onclick with different element -->
+      <div
+        onclick="showDivClick()"
+        style="
+          padding: 15px;
+          background: #e0e0e0;
+          border-radius: 5px;
+          cursor: pointer;
+        "
+      >
+        Click this div element
+      </div>
+    </div>
+
+    <script>
+      function showLoadAlert() {
+        console.log("Page loaded successfully!");
+      }
+
+      function showSelectionChange() {
+        alert("Selection changed!");
+      }
+
+      function changeImage(imgElement, newSrc) {
+        imgElement.src = newSrc;
+      }
+
+      function showKeyPress(event) {
+        const keyDisplay = document.getElementById("key-display");
+        keyDisplay.innerHTML = `Key pressed: ${event.key} (Key code: ${event.keyCode})`;
+      }
+
+      function showDivClick() {
+        alert("Div element clicked!");
+      }
+    </script>
+  </body>
+</html>

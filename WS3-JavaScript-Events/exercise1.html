@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 1: Understanding HTML Events</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Exercise 1: Understanding HTML Events</h1>
+
+    <div class="demo-area">
+      <h2>Event Demos</h2>
+
+      <!-- onload example -->
+      <p id="load-message">Page loaded! (onload event)</p>
+
+      <!-- onchange example -->
+      <input
+        type="text"
+        id="myInput"
+        onchange="showChangeAlert()"
+        placeholder="Type something and click away"
+      />
+
+      <!-- onclick example -->
+      <button onclick="showClickAlert()">Click Me</button>
+
+      <!-- onmouseover/onmouseout example -->
+      <p
+        class="hover-text"
+        onmouseover="changeColor(this, 'red')"
+        onmouseout="changeColor(this, 'black')"
+      >
+        Hover over me!
+      </p>
+    </div>
+
+    <script>
+      // onload event
+      window.onload = function () {
+        document.getElementById("load-message").innerHTML +=
+          "<br>JS onload triggered!";
+      };
+
+      // onchange function
+      function showChangeAlert() {
+        alert("Input changed!");
+      }
+
+      // onclick function
+      function showClickAlert() {
+        alert("Button clicked!");
+      }
+
+      // onmouseover function
+      function changeColor(element, color) {
+        element.style.color = color;
+      }
+    </script>
+  </body>
+</html>

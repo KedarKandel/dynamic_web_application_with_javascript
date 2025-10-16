@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 5: Dynamic Event Listeners</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Exercise 5: Dynamic Event Listeners</h1>
+    <p>Adding and removing event listeners dynamically using JavaScript</p>
+
+    <div class="demo-area">
+      <h2>Dynamic Listeners Demo</h2>
+
+      <div id="clickable-heading">
+        <h3>Click me! (Event listener active)</h3>
+      </div>
+
+      <button onclick="removeClickListener()">Remove Click Listener</button>
+      <button onclick="addClickListener()">Add Click Listener</button>
+      <button onclick="changeTextColor()">Change Text Color</button>
+
+      <div class="status" id="status-message">
+        Listener status will appear here
+      </div>
+    </div>
+
+    <script>
+      // Get element reference
+      const clickableElement = document.getElementById("clickable-heading");
+      const statusMessage = document.getElementById("status-message");
+
+      // Define function for listener
+      function handleClick() {
+        alert("Hello World! This element was clicked.");
+        statusMessage.innerHTML = "Element clicked! Listener is working.";
+        statusMessage.style.backgroundColor = "#e8f5e8";
+      }
+
+      // Add listener initially
+      clickableElement.addEventListener("click", handleClick);
+      statusMessage.innerHTML = "ClickListener: ACTIVE";
+      statusMessage.style.backgroundColor = "#e8f5e8";
+
+      // Function to remove listener
+      function removeClickListener() {
+        clickableElement.removeEventListener("click", handleClick);
+        statusMessage.innerHTML = "ClickListener: REMOVED";
+        statusMessage.style.backgroundColor = "#ffebee";
+        console.log("Click listener removed!");
+      }
+
+      // Function to add listener back again
+      function addClickListener() {
+        clickableElement.addEventListener("click", handleClick);
+        statusMessage.innerHTML = "ClickListener: ADDED";
+        statusMessage.style.backgroundColor = "#e8f5e8";
+        console.log("Click listener added!");
+      }
+
+      // some function to try multiple capabilities
+      function changeTextColor() {
+        const colors = ["#ff4444", "#44ff44", "#4444ff", "#ff44ff", "#ffff44"];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        clickableElement.style.color = randomColor;
+      }
+    </script>
+  </body>
+</html>

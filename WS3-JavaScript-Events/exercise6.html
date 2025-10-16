@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 6: Multiple Event Listeners</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Exercise 6: Multiple Event Listeners</h1>
+    <p>Attaching multiple event listeners to the same element</p>
+
+    <div class="demo-area">
+      <button id="multi-button">Click for Multiple Actions</button>
+      <div id="event-log"></div>
+      <button onclick="clearLog()">Clear Log</button>
+      <button onclick="removeThirdListener()">Remove Third Listener</button>
+    </div>
+
+    <script>
+      const button = document.getElementById("multi-button");
+      const eventLog = document.getElementById("event-log");
+
+      function logEvent(message) {
+        const logEntry = document.createElement("div");
+        logEntry.textContent = message;
+        eventLog.appendChild(logEntry);
+      }
+
+      // First onclick (will be overwritten)
+      button.onclick = function () {
+        logEvent("First onclick - overwritten");
+      };
+
+      // Second onclick (replaces first)
+      button.onclick = function () {
+        logEvent("Second onclick - this one runs");
+      };
+
+      // First addEventListener
+      button.addEventListener("click", function () {
+        logEvent("First addEventListener");
+      });
+
+      // Second addEventListener
+      button.addEventListener("click", function () {
+        logEvent("Second addEventListener");
+      });
+
+      // Third addEventListener (can be removable)
+      function thirdListener() {
+        logEvent("Third addEventListener (removable)");
+      }
+      button.addEventListener("click", thirdListener);
+
+      function clearLog() {
+        eventLog.innerHTML = "";
+      }
+
+      function removeThirdListener() {
+        button.removeEventListener("click", thirdListener);
+        logEvent("Third listener removed");
+      }
+    </script>
+  </body>
+</html>

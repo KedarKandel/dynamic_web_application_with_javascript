@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Exercise 2: Event Handler Attributes</title>
+  </head>
+  <body>
+    <h1>Exercise 2: Event Handler Attributes</h1>
+    <p>Using HTML event attributes like onclick, onsubmit, onfocus, etc.</p>
+
+    <div class="demo-area">
+      <h2>Event Attributes Demo</h2>
+
+      <!-- onfocus example -->
+      <input
+        type="text"
+        onfocus="showFocusAlert()"
+        placeholder="Click here to focus"
+      />
+
+      <!-- onsubmit example -->
+      <form onsubmit="handleFormSubmit(event)">
+        <input type="text" placeholder="Enter your name" />
+        <button type="submit">Submit Form</button>
+      </form>
+
+      <!-- Multiple event attributes -->
+      <button
+        onmouseover="showMouseOverAlert()"
+        onmouseout="showMouseOutAlert()"
+      >
+        Hover Over Me
+      </button>
+    </div>
+
+    <script>
+      function showFocusAlert() {
+        event.preventDefault();
+        alert("Input focused!");
+        event.target.blur(); // remove focus after alert
+      }
+
+      function handleFormSubmit(event) {
+        alert("Form submitted!");
+        event.preventDefault(); // Prevent form from actually submitting
+        event.target.reset(); // Reset form fields
+      }
+
+      function showMouseOverAlert() {
+        alert("Mouse over button!");
+      }
+
+      function showMouseOutAlert() {
+        alert("Mouse left button!");
+      }
+    </script>
+  </body>
+</html>

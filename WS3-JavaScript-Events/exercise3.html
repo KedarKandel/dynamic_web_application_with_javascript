@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 3: Named Functions for Events</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Exercise 3: Named Functions for Events</h1>
+    <p>Using named functions for cleaner event handling</p>
+
+    <div class="demo-area">
+      <h2>Named Function Demo</h2>
+      <p>What is the name of your browser?</p>
+      <button onclick="showBrowserInfo()">Show Browser Info</button>
+
+      <div id="browser-info">
+        <!-- browser info (after clicking) -->
+      </div>
+
+      <button onclick="changeBackgroundColor()">Change Background Color</button>
+      <button onclick="resetBackgroundColor()">Reset Background</button>
+    </div>
+
+    <script>
+      function showBrowserInfo() {
+        const browserInfo = document.getElementById("browser-info");
+        browserInfo.innerHTML = `
+                <h3>Browser Information:</h3>
+                <p><strong>Name:</strong> ${navigator.appName}</p>
+                <p><strong>Code Name:</strong> ${navigator.appCodeName}</p>
+                <p><strong>Version:</strong> ${navigator.appVersion}</p>
+                <p><strong>Platform:</strong> ${navigator.platform}</p>
+                <p><strong>User Agent:</strong> ${navigator.userAgent}</p>
+            `;
+      }
+
+      function changeBackgroundColor() {
+        const colors = ["#ffebee", "#e8f5e8", "#e3f2fd", "#fff3e0"];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        document.body.style.backgroundColor = randomColor;
+      }
+
+      function resetBackgroundColor() {
+        document.body.style.backgroundColor = "white";
+      }
+    </script>
+  </body>
+</html>
