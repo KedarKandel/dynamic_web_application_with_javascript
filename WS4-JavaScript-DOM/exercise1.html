@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Introduction</title>
+</head>
+<body>
+    <h1 id="main-title">Welcome to DOM Scripting!</h1>
+    <p class="intro-text">This is an introductory paragraph.</p>
+    
+    <!-- Added example that appears on screen -->
+    <div id="demo-area">
+        <h2>DOM Manipulation Example</h2>
+        <p>Click the button to change the title text using DOM:</p>
+        <button onclick="changeTitle()">Change Title Text</button>
+        <p id="output">Original title: "Welcome to DOM Scripting!"</p>
+    </div>
+
+    <script>
+        // Accessing an element by ID
+        const titleElement = document.getElementById('main-title');
+        console.log('Title Element:', titleElement.textContent);
+
+        // Accessing elements by class name (returns a collection)
+        const introParagraphs = document.getElementsByClassName('intro-text');
+        console.log('Intro Paragraphs:', introParagraphs[0].textContent);
+
+        // New function - DOM manipulation on screen
+        function changeTitle() {
+            // Get the title element
+            const title = document.getElementById('main-title');
+            
+            // Change the title text
+            title.textContent = "DOM Manipulation Successful!";
+            
+            // Update the output message
+            const output = document.getElementById('output');
+            output.textContent = 'Title changed to: "DOM Manipulation Successful!"';
+            
+            // change the intro paragraph
+            const introPara = document.getElementsByClassName('intro-text')[0];
+            introPara.textContent = "This paragraph was also updated using DOM!";
+        }
+    </script>
+</body>
+</html>
